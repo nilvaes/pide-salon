@@ -121,5 +121,52 @@ export const content = {
   },
   footer: {
     legal: { de: '© BOSPORUS PIDE. Alle Rechte vorbehalten.', tr: '© BOSPORUS PIDE. Tüm hakları saklıdır.' },
+    impressum: { de: 'Impressum', tr: 'Künye (Impressum)' },
+    datenschutz: { de: 'Datenschutz', tr: 'Gizlilik (Datenschutz)' },
+    cookieSettings: { de: 'Cookie-Einstellungen', tr: 'Çerez ayarları' },
+  },
+  /**
+   * Angaben für Impressum & Datenschutzerklärung.
+   * TODO: Platzhalter in [eckigen Klammern] durch echte Daten ersetzen!
+   */
+  legal: {
+    businessName: 'BOSPORUS Lahmacun & Pide Salonu',
+    owner: '[Vor- und Nachname des Inhabers]',
+    street: 'Frankfurter Str. 55',
+    city: '51065 Köln',
+    tel: '0221 37919769',
+    mobil: '0163 9578487',
+    email: '[E-Mail-Adresse]',
+    /** USt-IdNr. – leer lassen ('') falls keine vorhanden, dann wird die Zeile ausgeblendet */
+    vatId: '[USt-IdNr., z. B. DE123456789]',
+    lastUpdated: 'Dezember 2026',
+    backLink: { de: '← Zurück zur Startseite', tr: '← Ana sayfaya dön' },
+    germanOnlyNote: {
+      de: '',
+      tr: 'Bu yasal metin yalnızca Almanca olarak sunulmaktadır.',
+    },
+  },
+  consent: {
+    title: { de: 'Datenschutz-Einstellungen', tr: 'Gizlilik ayarları' },
+    text: {
+      de: 'Wir möchten Ihnen unseren Standort mit Google Maps anzeigen. Dabei werden Daten (z. B. Ihre IP-Adresse) an Google übertragen, auch in die USA, und Cookies gesetzt. Das passiert nur mit Ihrer Einwilligung, die Sie jederzeit über „Cookie-Einstellungen“ im Footer widerrufen können.',
+      tr: 'Konumumuzu Google Maps ile göstermek istiyoruz. Bu sırada verileriniz (ör. IP adresiniz) ABD dahil olmak üzere Google\'a aktarılır ve çerezler kullanılır. Bu yalnızca onayınızla gerçekleşir; onayınızı sayfa altındaki „Çerez ayarları“ üzerinden istediğiniz zaman geri alabilirsiniz.',
+    },
+    privacyLink: { de: 'Datenschutzerklärung', tr: 'Gizlilik politikası' },
+    accept: { de: 'Google Maps erlauben', tr: 'Google Maps\'e izin ver' },
+    decline: { de: 'Nur notwendige', tr: 'Sadece gerekli olanlar' },
+    mapPlaceholder: {
+      de: 'Die Karte wird von Google Maps bereitgestellt und erst nach Ihrer Zustimmung geladen.',
+      tr: 'Harita Google Maps tarafından sağlanır ve yalnızca onayınızdan sonra yüklenir.',
+    },
+    loadMap: { de: 'Karte laden', tr: 'Haritayı yükle' },
   },
 } as const;
+
+/**
+ * The Impressum & Datenschutz pages (and every link to them) stay hidden until all
+ * placeholders in `content.legal` are replaced, so no "[...]" text ever goes live.
+ */
+export const legalReady = [content.legal.owner, content.legal.email, content.legal.vatId].every(
+  (value) => !value.startsWith('['),
+);

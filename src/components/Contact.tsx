@@ -1,9 +1,12 @@
-import { content } from '../content/content';
+import { content, legalReady } from '../content/content';
+import { useConsent } from '../context/ConsentContext';
 import { useLanguage } from '../context/LanguageContext';
+import { GoogleMap } from './GoogleMap';
 
 export function Contact() {
   const { lang } = useLanguage();
-  const { contact } = content;
+  const { consent, setConsent } = useConsent();
+  const { contact, consent: t } = content;
 
   return (
     <section
@@ -51,17 +54,33 @@ export function Contact() {
             </div>
           </div>
           <div className="h-64 overflow-hidden rounded-lg border border-bosporus-red/20 bg-bosporus-red/5 lg:h-80">
-            <iframe
-              title={contact.heading[lang]}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2506.218849755!2d6.954!3d50.943!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bf25022e3a7e1d%3A0x422c33f8e0e2b3a4!2sFrankfurter%20Str.%2055%2C%2051065%20K%C3%B6ln!5e0!3m2!1sde!2sde!4v1635000000000!5m2!1sde!2sde"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full"
-            />
+            {consent?.maps ? (
+              <GoogleMap title={contact.heading[lang]} />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-10 w-10 text-bosporus-red/60" fill="currentColor">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
+                </svg>
+                <p className="max-w-sm text-sm text-bosporus-brown/80">
+                  {t.mapPlaceholder[lang]}
+                  {legalReady && (
+                    <>
+                      {' '}
+                      <a href="#/datenschutz" className="text-bosporus-red underline hover:no-underline">
+                        {t.privacyLink[lang]}
+                      </a>
+                    </>
+                  )}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setConsent({ maps: true })}
+                  className="rounded-md bg-bosporus-red px-5 py-2.5 text-sm font-semibold text-bosporus-cream hover:bg-bosporus-red-dark focus:outline-none focus:ring-2 focus:ring-bosporus-gold"
+                >
+                  {t.loadMap[lang]}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
